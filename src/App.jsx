@@ -2,8 +2,10 @@ import "./App.css";
 import TodoList from "./components/TodoList";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { TodosContext } from "./contexts/TodosContext";
+import { ToastProvider } from "./contexts/ToastContext";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+import SnackBar from "./components/SnackBar";
 
 // CUSTOM THEME
 const theme = createTheme({
@@ -11,9 +13,9 @@ const theme = createTheme({
     fontFamily: ["Alexandria"],
   },
   palette: {
-    primary:{
-      main:"#283593"
-    }
+    primary: {
+      main: "#283593",
+    },
   },
 });
 
@@ -40,22 +42,25 @@ const initTodos = [
 
 function App() {
   const [todos, setTodos] = useState(initTodos);
+
   return (
     <>
-      <TodosContext.Provider value={{ todos: todos, setTodos: setTodos }}>
-        <ThemeProvider theme={theme}>
-          <div
-            style={{
-              direction: "rtl",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <TodoList />
-          </div>
-        </ThemeProvider>
-      </TodosContext.Provider>
+      <ToastProvider>
+        <TodosContext.Provider value={{ todos: todos, setTodos: setTodos }}>
+          <ThemeProvider theme={theme}>
+            <div
+              style={{
+                direction: "rtl",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <TodoList />
+            </div>
+          </ThemeProvider>
+        </TodosContext.Provider>
+      </ToastProvider>
     </>
   );
 }
